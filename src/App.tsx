@@ -12,6 +12,8 @@ const TrackPage = lazy(() => import('./pages/TrackPage'));
 const CoursePage = lazy(() => import('./pages/CoursePage'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const PlaybookPage = lazy(() => import('./pages/PlaybookPage'));
+const SimulatorPage = lazy(() => import('./pages/SimulatorPage'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 const SourcesPage = lazy(() => import('./pages/SourcesPage'));
 
 function RouteFallback() {
@@ -105,6 +107,22 @@ export default function App() {
       <DeepLinkRedirect />
       <Routes>
         <Route element={<AppShell />} errorElement={<RootErrorBoundary />}>
+          <Route
+            path="/about"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <AboutPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/simulator"
+            element={
+              <Suspense fallback={<RouteFallback />}>
+                <SimulatorPage />
+              </Suspense>
+            }
+          />
           <Route
             path="/playbook"
             element={

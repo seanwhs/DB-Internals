@@ -67,11 +67,17 @@ export function AppShell() {
               <Link to="/track/query-mechanics" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
                 Tracks
               </Link>
+              <Link to="/simulator" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
+                Simulator
+              </Link>
               <Link to="/playbook" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
                 Playbook
               </Link>
               <Link to="/sources" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
                 Sources
+              </Link>
+              <Link to="/about" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
+                About
               </Link>
             </nav>
             <div className="ml-auto flex items-center gap-2">
