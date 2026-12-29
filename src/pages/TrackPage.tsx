@@ -42,7 +42,7 @@ export default function TrackPage() {
         <p className="mt-2 max-w-2xl text-muted">{track.summary}</p>
       </header>
       <nav aria-label="On this page" className="sticky top-14 z-30 -mx-4 mt-6 flex gap-2 overflow-x-auto border-b border-line bg-canvas/95 px-4 py-2 backdrop-blur">
-        {['Lessons', 'Guide', 'Cheatsheet', 'Quiz', 'Challenge', 'Lab', 'Deep dive'].map((n) => (
+        {['Lessons', 'Guide', 'Use cases', 'Cheatsheet', 'Quiz', 'Challenge', 'Lab', 'Deep dive'].map((n) => (
           <button
             key={n}
             type="button"

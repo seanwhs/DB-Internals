@@ -1,3 +1,4 @@
+import { lessonUses } from '../data/useCases';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { catalogLesson } from '../data/catalog';
@@ -52,5 +53,19 @@ export default function LessonPage() {
   if (missing || !lessonId) return <NotFound />;
   if (!lesson || !initial) return <LoadingSkeleton label="Loading lesson…" />;
 
-  return <LessonView key={lesson.id} lesson={lesson} initialStep={initial.step} outOfRangeStep={initial.outOfRange} />;
+  return (
+    <>
+      <LessonView key={lesson.id} lesson={lesson} initialStep={initial.step} outOfRangeStep={initial.outOfRange} />
+      {lessonUses[lesson.id] ? (
+        <aside aria-labelledby="uses-heading" className="mx-auto w-full max-w-7xl px-4 pb-10 sm:px-6">
+          <div className="rounded-xl border border-line bg-surface p-4">
+            <h2 id="uses-heading" className="font-semibold text-ink">Where you would use this</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
+              {lessonUses[lesson.id]?.map((x) => <li key={x}>{x}</li>)}
+            </ul>
+          </div>
+        </aside>
+      ) : null}
+    </>
+  );
 }

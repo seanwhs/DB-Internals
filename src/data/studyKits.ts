@@ -19,6 +19,9 @@ export const studyKits: Record<TrackId, StudyKit> = {
     quiz: [
       { q: 'orders(id, customer_id, customer_email) breaks which form?', options: ['1NF', '2NF', '3NF'], correct: 2, why: 'customer_email depends on customer_id, a non-key column.' },
       { q: 'What does CHECK (price > 0) do with a NULL price?', options: ['Rejects it', 'Accepts it', 'Stores 0'], correct: 1, why: 'The check is unknown, not false. Add NOT NULL too.' },
+      { q: 'Which models many-to-many?', options: ['A junction table', 'A comma-separated column', 'A FK on one side'], correct: 0, why: 'Each pair gets its own row with two foreign keys.' },
+      { q: 'Best type for money?', options: ['float8', 'numeric', 'text'], correct: 1, why: 'numeric is exact for decimal values.' },
+      { q: 'Are foreign key columns indexed automatically?', options: ['Yes', 'No'], correct: 1, why: 'Add the index yourself when joins or parent deletes need it.' },
     ],
     challenge: { task: 'A clinic sheet has columns patient, phone, doctor, doctor_room, visit_time. Normalize it to 3NF.', answer: 'patients(id, name, phone); doctors(id, name, room); visits(id, patient_id FK, doctor_id FK, visit_time). This assumes a doctor keeps one room.' },
     lab: { task: 'In PostgreSQL, make a bookings table that can never hold two overlapping bookings for one room.', answer: 'CREATE EXTENSION btree_gist;\nCREATE TABLE bookings (\n  room_id int NOT NULL,\n  during tstzrange NOT NULL,\n  EXCLUDE USING gist (room_id WITH =, during WITH &&)\n);' },
@@ -33,6 +36,9 @@ export const studyKits: Record<TrackId, StudyKit> = {
     quiz: [
       { q: 'Best index for WHERE tenant_id = 7 AND created_at > x?', options: ['(created_at, tenant_id)', '(tenant_id, created_at)', 'GIN on both'], correct: 1, why: 'Equality first narrows to one contiguous range.' },
       { q: 'Estimated 10 rows, actual 100000. First thing to check?', options: ['Statistics', 'Disk size', 'Connection pool'], correct: 0, why: 'Stale or insufficient statistics mislead the planner.' },
+      { q: 'When can a sequential scan win?', options: ['Most rows match', 'One row matches', 'Never'], correct: 0, why: 'Reading pages in order beats many random visits.' },
+      { q: 'What does INCLUDE add?', options: ['Sort keys', 'Non-key payload columns', 'A constraint on payload'], correct: 1, why: 'They can help an index-only scan without changing key order.' },
+      { q: 'EXPLAIN ANALYZE on a DELETE will', options: ['only estimate', 'really delete'], correct: 1, why: 'It executes the statement. Wrap it in a transaction and roll back.' },
     ],
     challenge: { task: 'Speed up: SELECT id, total FROM orders WHERE customer_id = $1 ORDER BY created_at DESC LIMIT 20;', answer: 'CREATE INDEX ON orders (customer_id, created_at DESC) INCLUDE (id, total);\nIt filters and returns rows already ordered. Index-only scans also depend on the visibility map.' },
     lab: { task: 'Load 1,000,000 rows with generate_series. Compare a filtered query before and after adding an index, using EXPLAIN (ANALYZE, BUFFERS).', answer: 'CREATE TABLE t AS SELECT g AS id, g % 10000 AS k FROM generate_series(1,1000000) g;\nANALYZE t;\nEXPLAIN (ANALYZE, BUFFERS) SELECT * FROM t WHERE k = 42;\nCREATE INDEX ON t (k);\n-- Run EXPLAIN again and compare buffers.' },
@@ -47,6 +53,9 @@ export const studyKits: Record<TrackId, StudyKit> = {
     quiz: [
       { q: 'Which level prevents write skew in PostgreSQL?', options: ['Read Committed', 'Repeatable Read', 'Serializable'], correct: 2, why: 'Repeatable Read is snapshot isolation, which permits write skew.' },
       { q: 'Safest way to rename a column with no downtime?', options: ['RENAME during peak', 'Expand and contract', 'Drop and re-add'], correct: 1, why: 'Old and new application versions both keep working.' },
+      { q: 'What should follow a 40001 error?', options: ['Retry the statement only', 'Retry the whole transaction', 'Ignore it'], correct: 1, why: 'Earlier reads may no longer be valid.' },
+      { q: 'What prevents most deadlocks?', options: ['Consistent lock order', 'Bigger server', 'Longer transactions'], correct: 0, why: 'It removes the cycle of waits.' },
+      { q: 'Does a replica replace backups?', options: ['Yes', 'No'], correct: 1, why: 'A mistaken delete is replicated too.' },
     ],
     challenge: { task: 'Two on-call doctors each check that another is on call, then both go off. Prevent it.', answer: 'Run both transactions as SERIALIZABLE and retry the one that fails. Or lock all on-call rows with SELECT ... FOR UPDATE before deciding.' },
     lab: { task: 'With two psql sessions, create a deadlock, then fix it.', answer: 'CREATE TABLE a(id int PRIMARY KEY, n int);\nINSERT INTO a VALUES (1,0),(2,0);\nA: BEGIN; UPDATE a SET n=1 WHERE id=1;\nB: BEGIN; UPDATE a SET n=1 WHERE id=2;\nA: UPDATE a SET n=1 WHERE id=2;\nB: UPDATE a SET n=1 WHERE id=1;\nFix: both sessions update id 1 first, then id 2.' },

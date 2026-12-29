@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { references } from '../../data/references';
+import { useCases } from '../../data/useCases';
 import { studyKits } from '../../data/studyKits';
 import type { TrackId } from '../../data/types';
 import { buildPdf } from '../../lib/pdf';
@@ -36,6 +37,18 @@ export function StudyKitView({ trackId, title }: { trackId: TrackId; title: stri
           </div>
         ))}
       </dl>
+
+      <section id="use-cases" className="scroll-mt-32 space-y-3">
+        <h2 className={h2}>Use cases</h2>
+        {useCases[trackId].map((u) => (
+          <details key={u.title} className={card}>
+            <summary className="cursor-pointer"><span className="font-medium">{u.title}.</span> <span className="text-muted">{u.need}</span></summary>
+            <p className="mt-2"><strong>Approach:</strong> {u.approach}</p>
+            <p className="mt-1"><strong>Watch out:</strong> {u.watch}</p>
+            <pre className="mt-2 overflow-x-auto text-sm">{u.sql}</pre>
+          </details>
+        ))}
+      </section>
 
       <section id="cheatsheet" className="scroll-mt-32 space-y-3">
         <h2 className={h2}>Cheatsheet</h2>

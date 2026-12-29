@@ -1,10 +1,16 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { CATALOG, COURSE_META, TRACK_META } from '../data/catalog';
 import { ENGINE_MATRIX } from '../data/engineMatrix';
+import { useCases } from '../data/useCases';
 import { BeatBadge } from '../components/diagram/BeatBadge';
 
 export default function Home() {
+  const [query, setQuery] = useState('');
+  const cases = TRACK_META.flatMap((t) => useCases[t.id].map((u) => ({ ...u, trackId: t.id }))).filter((u) =>
+    `${u.title} ${u.need} ${u.approach}`.toLowerCase().includes(query.toLowerCase()),
+  );
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
       <section className="rounded-3xl border border-line bg-gradient-to-br from-accent/15 to-surface p-6 sm:p-10">
@@ -51,6 +57,22 @@ export default function Home() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-labelledby="cases-heading" className="mt-14">
+        <h2 id="cases-heading" className="text-xl font-semibold text-ink">What are you building?</h2>
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search use cases" placeholder="Search use cases, such as booking or search" className="mt-3 w-full max-w-md rounded-lg border border-line bg-surface px-3 py-2 text-sm" />
+        <p role="status" className="mt-2 text-sm text-muted">{cases.length === 0 ? 'No matching use case. Try a shorter word.' : ''}</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {cases.map((u) => (
+            <li key={u.title}>
+              <Link to={`/track/${u.trackId}`} className="block h-full rounded-xl border border-line bg-surface p-4 hover:border-accent">
+                <h3 className="font-medium text-ink">{u.title}</h3>
+                <p className="mt-1 text-sm text-muted">{u.need}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="beats-heading" className="mt-14">
