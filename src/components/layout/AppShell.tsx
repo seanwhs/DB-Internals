@@ -60,12 +60,15 @@ export function AppShell() {
               <Database size={18} className="text-accent" aria-hidden />
               DB Internals
             </Link>
-            <nav aria-label="Primary" className="ml-4 flex items-center gap-1 text-sm">
+            <nav aria-label="Primary" className="ml-4 flex min-w-0 overflow-x-auto items-center gap-1 text-sm">
               <Link to="/" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
                 Home
               </Link>
               <Link to="/track/query-mechanics" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
                 Tracks
+              </Link>
+              <Link to="/playbook" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
+                Playbook
               </Link>
               <Link to="/sources" className="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:text-ink">
                 Sources
