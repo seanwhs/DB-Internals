@@ -60,7 +60,7 @@ export function CheckpointCard({
           type="button"
           onClick={submit}
           disabled={selected === null}
-          className="mt-3 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-white transition-opacity disabled:opacity-40"
+          className="mt-3 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-canvas transition-opacity disabled:opacity-40"
         >
           Submit answer
         </button>

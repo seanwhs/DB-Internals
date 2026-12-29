@@ -53,7 +53,7 @@ function LessonErrorBoundary() {
           <Link to="/sources" className="rounded-lg border border-line px-3 py-2 text-sm text-ink hover:bg-canvas">
             View sources
           </Link>
-          <Link to="/" className="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white">
+          <Link to="/" className="rounded-lg bg-accent px-3 py-2 text-sm font-medium text-canvas">
             Back to catalog
           </Link>
         </div>
@@ -71,7 +71,7 @@ function RootErrorBoundary() {
         <h1 className="text-xl font-semibold text-ink">Something went wrong</h1>
         <p className="mt-2 font-mono text-xs text-muted">error id: err-{hashString(message)}</p>
         <p className="mt-2 text-sm text-muted">{message}</p>
-        <Link to="/" className="mt-4 inline-block rounded-lg bg-accent px-3 py-2 text-sm font-medium text-white">
+        <Link to="/" className="mt-4 inline-block rounded-lg bg-accent px-3 py-2 text-sm font-medium text-canvas">
           Back to home
         </Link>
       </div>

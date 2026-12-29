@@ -23,12 +23,12 @@
 }
 
 :root {
-  --c-canvas: #f8fafc;
+  --c-canvas: #eff1f5;
   --c-surface: #ffffff;
-  --c-line: #e2e8f0;
-  --c-ink: #0f172a;
-  --c-muted: #64748b;
-  --c-accent: #0284c7;
+  --c-line: #ccd0da;
+  --c-ink: #4c4f69;
+  --c-muted: #5c5f77;
+  --c-accent: #8839ef;
   --c-warn: #d97706;
   --c-danger: #dc2626;
   --c-good: #059669;
@@ -40,12 +40,12 @@
 }
 
 .dark {
-  --c-canvas: #0b1120;
-  --c-surface: #111827;
-  --c-line: #1f2937;
-  --c-ink: #e5e7eb;
-  --c-muted: #94a3b8;
-  --c-accent: #38bdf8;
+  --c-canvas: #1e1e2e;
+  --c-surface: #313244;
+  --c-line: #45475a;
+  --c-ink: #cdd6f4;
+  --c-muted: #a6adc8;
+  --c-accent: #cba6f7;
   --c-warn: #f59e0b;
   --c-danger: #f87171;
   --c-good: #34d399;
@@ -116,3 +116,5 @@ body {
     animation: none !important;
   }
 }
+
+/* Palette: Catppuccin (MIT), https://github.com/catppuccin/catppuccin */

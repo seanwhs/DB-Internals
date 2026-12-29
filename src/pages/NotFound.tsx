@@ -10,7 +10,7 @@ export function NotFound() {
       </p>
       <Link
         to="/"
-        className="mt-6 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white"
+        className="mt-6 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-canvas"
       >
         Browse the catalog
       </Link>

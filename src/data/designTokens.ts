@@ -4,14 +4,14 @@
  * (@theme inline) and the SVG scene renderer.
  */
 export const tokens = {
-  canvas: { light: '#F8FAFC', dark: '#0B1120' },
-  surface: { light: '#FFFFFF', dark: '#111827' },
-  border: { light: '#E2E8F0', dark: '#1F2937' },
-  text: { light: '#0F172A', dark: '#E5E7EB' },
-  muted: { light: '#64748B', dark: '#94A3B8' },
+  canvas: { light: '#EFF1F5', dark: '#1E1E2E' },
+  surface: { light: '#FFFFFF', dark: '#313244' },
+  border: { light: '#CCD0DA', dark: '#45475A' },
+  text: { light: '#4C4F69', dark: '#CDD6F4' },
+  muted: { light: '#5C5F77', dark: '#A6ADC8' },
   semantic: {
     // Active Query Pointer — Cyan/Blue
-    active: { light: '#0284C7', dark: '#38BDF8' },
+    active: { light: '#8839EF', dark: '#CBA6F7' },
     // Lock/Conflict — Amber
     conflict: { light: '#D97706', dark: '#F59E0B' },
     // Dead/Abort — Red

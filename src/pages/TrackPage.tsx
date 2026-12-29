@@ -41,7 +41,19 @@ export default function TrackPage() {
         <h1 className="text-3xl font-bold tracking-tight text-ink">{track.title}</h1>
         <p className="mt-2 max-w-2xl text-muted">{track.summary}</p>
       </header>
-      <div className="mt-8 space-y-8">
+      <nav aria-label="On this page" className="sticky top-14 z-30 -mx-4 mt-6 flex gap-2 overflow-x-auto border-b border-line bg-canvas/95 px-4 py-2 backdrop-blur">
+        {['Lessons', 'Guide', 'Cheatsheet', 'Quiz', 'Challenge', 'Lab', 'Deep dive'].map((n) => (
+          <button
+            key={n}
+            type="button"
+            className="shrink-0 rounded-full border border-line bg-surface px-3 py-1 text-sm hover:border-accent"
+            onClick={() => document.getElementById(n.toLowerCase().replace(' ', '-'))?.scrollIntoView()}
+          >
+            {n}
+          </button>
+        ))}
+      </nav>
+      <div id="lessons" className="mt-8 scroll-mt-32 space-y-8">
         {track.courses.map((course) => (
           <section key={course.id} aria-labelledby={`course-${course.id}`}>
             <h2 id={`course-${course.id}`} className="text-xl font-semibold text-ink">

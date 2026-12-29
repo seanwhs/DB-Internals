@@ -7,7 +7,7 @@ import { BeatBadge } from '../components/diagram/BeatBadge';
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
-      <section className="max-w-3xl">
+      <section className="rounded-3xl border border-line bg-gradient-to-br from-accent/15 to-surface p-6 sm:p-10">
         <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
           See the data move.
         </h1>
@@ -19,7 +19,7 @@ export default function Home() {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <Link
             to="/lesson/btree-split"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-canvas"
           >
             Start: B+Tree split <ArrowRight size={16} aria-hidden />
           </Link>
@@ -33,6 +33,24 @@ export default function Home() {
         <p className="mt-3 font-mono text-xs text-muted">
           Deep link any step: <code>?lesson=btree-split&amp;step=4</code>
         </p>
+      </section>
+
+      <section aria-labelledby="path-heading" className="mt-14">
+        <h2 id="path-heading" className="text-xl font-semibold text-ink">Choose where to start</h2>
+        <ol className="mt-4 grid gap-4 md:grid-cols-3">
+          {([
+            ['Beginner', 'Model data and keep it correct.', 'schema-design'],
+            ['Intermediate', 'Read query plans and design indexes.', 'query-mechanics'],
+            ['Expert', 'Handle concurrency, migrations and recovery.', 'concurrency-reliability'],
+          ] as const).map(([level, text, id]) => (
+            <li key={id}>
+              <Link to={`/track/${id}`} className="block h-full rounded-xl border border-l-4 border-line border-l-accent bg-surface p-5 hover:border-accent">
+                <h3 className="font-semibold text-ink">{level}</h3>
+                <p className="mt-1 text-sm text-muted">{text}</p>
+              </Link>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section aria-labelledby="beats-heading" className="mt-14">
