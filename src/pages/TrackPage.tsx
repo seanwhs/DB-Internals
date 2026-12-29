@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2 } from 'lucide-react';
+import { StudyKitView } from '../components/features/StudyKitView';
 import { lessonsOf } from '../data/tracks';
 import type { Track } from '../data/types';
 import { useProgress } from '../hooks/useProgress';
@@ -84,6 +85,7 @@ export default function TrackPage() {
           </section>
         ))}
       </div>
+      <StudyKitView key={track.id} trackId={track.id} title={track.title} />
     </div>
   );
 }
