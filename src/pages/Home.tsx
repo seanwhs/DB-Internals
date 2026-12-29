@@ -4,6 +4,9 @@ import { ArrowRight } from 'lucide-react';
 import { CATALOG, COURSE_META, TRACK_META } from '../data/catalog';
 import { ENGINE_MATRIX } from '../data/engineMatrix';
 import { useCases } from '../data/useCases';
+import { HeroDemo } from '../components/features/HeroDemo';
+import { problems } from '../data/playbook';
+import { simulations } from '../data/simulations';
 import { BeatBadge } from '../components/diagram/BeatBadge';
 
 export default function Home() {
@@ -13,32 +16,55 @@ export default function Home() {
   );
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6">
-      <section className="rounded-3xl border border-line bg-gradient-to-br from-accent/15 to-surface p-6 sm:p-10">
-        <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-5xl">
-          See the data move.
-        </h1>
-        <p className="mt-4 text-lg leading-relaxed text-muted">
-          Free, zero-login lessons where every database concept is taught by watching the storage
-          engine, optimizer or lock manager execute — step by step, deterministically,
-          reproducibly.
-        </p>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Link
-            to="/lesson/btree-split"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-canvas"
-          >
-            Start: B+Tree split <ArrowRight size={16} aria-hidden />
-          </Link>
-          <Link
-            to="/track/concurrency-reliability"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-line px-4 py-2.5 text-sm font-medium text-ink hover:bg-surface"
-          >
-            Concurrency & recovery
-          </Link>
+      <section className="grid items-center gap-8 rounded-3xl border border-line bg-gradient-to-br from-accent/20 via-surface to-surface p-5 sm:p-10 lg:grid-cols-2">
+        <div className="min-w-0">
+          <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-6xl">See the data move.</h1>
+          <p className="mt-4 text-lg leading-relaxed text-muted">
+            Learn how databases really behave, from your first table to production incidents. Watch
+            it happen, understand why, then practise the fix. Free, with no sign-up.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link to="/lesson/btree-split" className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2.5 text-sm font-medium text-canvas">
+              Watch a B+ tree split <ArrowRight size={16} aria-hidden />
+            </Link>
+            <Link to="/track/schema-design" className="rounded-lg border border-line bg-surface px-4 py-2.5 text-sm font-medium text-ink hover:border-accent">
+              Start from the basics
+            </Link>
+          </div>
+          <dl className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {([
+              ['Lessons', CATALOG.length],
+              ['Use cases', Object.values(useCases).flat().length],
+              ['Simulations', simulations.length],
+              ['Fix guides', problems.length],
+            ] as const).map(([label, n]) => (
+              <div key={label} className="flex flex-col-reverse">
+                <dt className="text-sm text-muted">{label}</dt>
+                <dd className="text-2xl font-bold text-ink">{n}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <p className="mt-3 font-mono text-xs text-muted">
-          Deep link any step: <code>?lesson=btree-split&amp;step=4</code>
-        </p>
+        <HeroDemo />
+      </section>
+
+      <section aria-labelledby="ways-heading" className="mt-14">
+        <h2 id="ways-heading" className="text-xl font-semibold text-ink">What brings you here?</h2>
+        <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {([
+            ['Something is broken', 'Go from symptom to fix.', '/playbook'],
+            ['I want to practise', 'Step through two colliding sessions.', '/simulator'],
+            ['I need a quick reference', 'Search and download the indexing cheatsheet.', '/track/query-mechanics'],
+            ['I am preparing for an interview', 'Take the concurrency quiz and challenge.', '/track/concurrency-reliability'],
+          ] as const).map(([title, text, to]) => (
+            <li key={title}>
+              <Link to={to} className="block h-full rounded-xl border border-line bg-surface p-4 hover:border-accent">
+                <h3 className="font-semibold text-accent">{title}</h3>
+                <p className="mt-1 text-sm text-muted">{text}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="path-heading" className="mt-14">
@@ -147,6 +173,21 @@ export default function Home() {
             </tbody>
           </table>
         </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" className="mt-14 max-w-3xl space-y-3">
+        <h2 id="faq-heading" className="text-xl font-semibold text-ink">Common questions</h2>
+        {([
+          ['Do I need to know SQL?', 'Basic SELECT and INSERT help. The Schema Design track is the gentlest start.'],
+          ['Do I need to install anything?', 'Not to read, watch or simulate. The labs need a PostgreSQL database you can safely experiment on.'],
+          ['Are the simulations a real database?', 'No. They are scripted so every step is repeatable. Confirm behaviour on your own engine and version.'],
+          ['What does it cost?', 'Nothing. The code is MIT licensed.'],
+        ] as const).map(([q, a]) => (
+          <details key={q} className="rounded-xl border border-line bg-surface p-4">
+            <summary className="cursor-pointer font-medium text-ink">{q}</summary>
+            <p className="mt-2 text-muted">{a}</p>
+          </details>
+        ))}
       </section>
     </div>
   );
