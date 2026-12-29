@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens (mirrors src/data/designTokens.ts — that file is the
+ * documented source of truth; these CSS variables are what the UI consumes).
+ */
+@theme inline {
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-line: var(--c-line);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-warn: var(--c-warn);
+  --color-danger: var(--c-danger);
+  --color-good: var(--c-good);
+  --color-ghost: var(--c-ghost);
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+:root {
+  --c-canvas: #f8fafc;
+  --c-surface: #ffffff;
+  --c-line: #e2e8f0;
+  --c-ink: #0f172a;
+  --c-muted: #64748b;
+  --c-accent: #0284c7;
+  --c-warn: #d97706;
+  --c-danger: #dc2626;
+  --c-good: #059669;
+  --c-ghost: #94a3b8;
+  /* Motion tokens: transform/opacity only; dashoffset capped at 400ms. */
+  --scene-dur: 180ms;
+  --scene-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  color-scheme: light;
+}
+
+.dark {
+  --c-canvas: #0b1120;
+  --c-surface: #111827;
+  --c-line: #1f2937;
+  --c-ink: #e5e7eb;
+  --c-muted: #94a3b8;
+  --c-accent: #38bdf8;
+  --c-warn: #f59e0b;
+  --c-danger: #f87171;
+  --c-good: #34d399;
+  --c-ghost: #475569;
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: var(--c-canvas);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Scene animation contract: elements are keyed by stable node/token ids so
+ * they glide between coordinates instead of snapping. Transitions cover
+ * transform + opacity; edge dashoffset transitions are capped at 400ms.
+ */
+.scene-node,
+.scene-token,
+.scene-cell {
+  transition:
+    transform var(--scene-dur) var(--scene-ease),
+    opacity var(--scene-dur) var(--scene-ease);
+}
+
+.scene-edge {
+  transition:
+    opacity var(--scene-dur) var(--scene-ease),
+    stroke var(--scene-dur) var(--scene-ease);
+}
+
+.scene-edge-dash {
+  transition: stroke-dashoffset 400ms var(--scene-ease);
+}
+
+@keyframes scene-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.scene-pulse {
+  animation: scene-pulse 1.4s ease-in-out infinite;
+}
+
+/*
+ * prefers-reduced-motion: every transition and animation collapses to
+ * an instant state swap. Verified by tests/reduced-motion.test.tsx (V10).
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scene-pulse {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,61 @@
+name: Verify & Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # npm ci + package-lock.json keeps installs deterministic.
+      # (The spec's CI sketch names pnpm; this repo ships an npm lockfile —
+      # see README → Deviations. Swap to pnpm/action-setup + pnpm install
+      # if you prefer pnpm locally.)
+      - run: npm ci
+
+      # Verification gates (§8)
+      - name: V1 Typecheck
+        run: npm run typecheck
+      - name: V2 Lint
+        run: npm run lint
+      - name: V3–V7, V10 Tests (invariants, beats, a11y, snapshots, sources)
+        run: npm test
+      - name: Build
+        env:
+          # GitHub Pages project sites serve from /<repo>/ — compute base path.
+          VITE_BASE_PATH: /${{ github.event.repository.name }}
+        run: npm run build
+      - name: V8 Bundle size budgets
+        run: npm run check:size
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

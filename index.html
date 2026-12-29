@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="DB Internals — see the data move. Deterministic animated diagrams of B-tree splits, hash-join spills, deadlocks, MVCC visibility, WAL recovery and index-only scans."
+    />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>DB Internals — See the Data Move</title>
+    <script>
+      // Theme bootstrap before first paint (avoids a flash of wrong theme).
+      // Never throws: private mode / quota failures fall back to light theme.
+      try {
+        var stored = localStorage.getItem('dbinternals:v1:theme');
+        var dark = stored
+          ? stored === 'dark'
+          : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {
+        /* storage unavailable — default to light theme */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
