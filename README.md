@@ -47,6 +47,12 @@ Run everything locally: `npm run verify`.
 | **B+Tree Leaf Page Split** (exemplar) | 5 | 11 | Query Mechanics |
 | **Hash Join Spill: work_mem Exhaustion** (exemplar) | 5 | 10 | Query Mechanics |
 | **Two-Transaction Deadlock Cycle** (exemplar) | 5 | 10 | Concurrency & Reliability |
+| **Write-Ahead Log: Commit, Crash, Recovery** (exemplar) | 5 | 12 | Concurrency & Reliability |
+| **Write Skew & Serializable Snapshot Isolation** (exemplar) | 5 | 10 | Concurrency & Reliability |
+| The Anomaly Ladder: Levels and Defaults | 5 | 7 | Concurrency & Reliability |
+| The Buffer Pool: Why One Scan Makes Everything Slow | 5 | 6 | Concurrency & Reliability |
+| Planner Statistics: Where Estimates Come From | 5 | 6 | Query Mechanics |
+| Row Layout: Headers, Padding & TOAST | 5 | 6 | Schema Design |
 | Index-Only Scan & the Visibility Map | 5 | 6 | Query Mechanics |
 | MVCC Snapshot Visibility (xmin/xmax) (compact) | 5 | 5 | Concurrency & Reliability |
 | Heap vs Clustered Storage (compact) | 5 | 5 | Schema Design |
@@ -85,6 +91,43 @@ cited sources (access dates: 2026-12-29):
   home page from `src/data/engineMatrix.ts`.
 - Compact lessons: visibility-map/heap-fetch behavior (PG 17 §11.9 + Routine Vacuuming),
   undo-log read views and purge lag (InnoDB Undo Logs), WITHOUT ROWID clustering (SQLite).
+
+**[Researched Expansion, Round 2 — 2026-12-30]** — six new lessons grounded in freshly consulted
+official documentation (access dates: 2026-12-30), all URLs verified live:
+
+- **wal-recovery** (exemplar, 12 steps): WAL discipline, LSNs, commit-record flush
+  (synchronous_commit defaults per engine), full page images vs torn pages
+  (PG 17 §28.1 + runtime-config-wal; InnoDB doublewrite; SQLite rollback-journal fsync sequence
+  and hot-journal recovery from *Atomic Commit*), checkpoint mechanics and defaults
+  (§28.5: 5min/1GB/0.9; redo-log checkpoint LSN; wal_autocheckpoint), ARIES-shaped
+  analysis→redo→undo (Mohan et al. 1992), redo-log capacity default 100MB
+  (MySQL 8.4 Redo Log).
+- **write-skew-ssi** (exemplar, 10 steps): write skew under snapshot isolation
+  (Berenson et al. 1995), SSI via SIREAD predicate locks and rw-antidependency cycles,
+  40001 retry discipline, lock coarsening and max_pred_locks_* (PG 17 §13.2 *Transaction
+  Isolation*), Cahill/Röhm/Fekete 2008, MySQL SERIALIZABLE converting plain SELECTs to
+  FOR SHARE, SQLite SQLITE_BUSY_SNAPSHOT stale-snapshot refusal.
+- **isolation-anomalies** (compact, 7 steps): lost update, non-repeatable read, phantom,
+  write skew mapped to levels and per-engine defaults (PG Read Committed, MySQL Repeatable
+  Read, SQLite serializable single-writer).
+- **buffer-pool** (compact, 6 steps): shared_buffers + clock sweep, pg_buffercache and
+  BUFFERS telemetry (PG 17), InnoDB midpoint-insertion LRU with old-sublist 3/8 and
+  innodb_old_blocks_time 1000ms (MySQL 8.4 Buffer Pool), ring buffers for bulk work
+  (vacuum_buffer_usage_limit 256kB), SQLite per-connection cache_size default ≈2MB
+  (PRAGMA doc).
+- **planner-stats** (compact, 6 steps): 300 × statistics_target sampling, MCV/histogram/
+  correlation summaries, independence assumption vs extended statistics (dependencies/
+  ndistinct/mcv), autovacuum 10% analyze trigger (PG 17 Ch. 14), InnoDB persistent stats
+  (auto-recalc 10%, 20 sample pages, mysql.innodb_*_stats), SQLite ANALYZE → sqlite_stat1.
+- **row-layout** (compact, 6 steps): 23-byte tuple headers, alignment padding and column
+  ordering (pg_column_size), TOAST threshold ~2kB with ~2000B chunks and 18-byte pointers
+  (PG 17 *TOAST*), InnoDB DYNAMIC vs COMPACT row formats (20-byte pointer vs 768-byte prefix),
+  SQLite byte-packed record format with no alignment.
+- Enrichment across the platform: engine matrix gains 6 new rows (default isolation, WAL,
+  torn-page protection, buffer eviction, planner statistics, row layout); 2 new simulations
+  (SSI retry loop; crash-between-commit-and-ack recovery drill); 4 new playbook problems and
+  11 glossary entries; 7 new reference deep-dives; 6 new study-kit quiz items; `lessonUses`
+  notes for all six lessons.
 
 ## How to add a lesson
 
@@ -126,10 +169,10 @@ axe-core (MPL-2.0, dev-only), eslint ^10 + typescript-eslint + eslint-plugin-rea
    empty; all content is `[Researched Expansion]` (see log above). Screenshots/URL reference
    was likewise not provided; visual design follows §1.1 tokens exactly.
 2. **Exemplar set vs. canonical six**: §6's three exemplars ship at full depth (11/10/10
-   steps). Of §0.1's canonical set, `index-only-scan` ships as a complete compact lesson (6
-   steps) and `mvcc-visibility` ships as a compact lesson (5 steps); `wal-recovery` is deferred
-   to the roadmap below. Every shipped lesson is a valid 5-beat arc with synced snippets,
-   engine notes and ≥2 sources — no partial exemplars.
+   steps) and round 2 added two more (`wal-recovery` 12 steps, `write-skew-ssi` 10 steps).
+   Of §0.1's canonical set, `index-only-scan` ships as a complete compact lesson (6 steps)
+   and `mvcc-visibility` ships as a compact lesson (5 steps). Every shipped lesson is a valid
+   5-beat arc with synced snippets, engine notes and ≥2 sources — no partial exemplars.
 3. **shadcn/ui (Radix) and cmdk were not used**: hand-rolled accessible primitives (buttons,
    dialogs, listbox palette) keep the runtime dependency surface at exactly the allowlist
    minimum and the initial bundle ~97 KB gz — justified under §7.7 bundle discipline.
@@ -150,10 +193,11 @@ axe-core (MPL-2.0, dev-only), eslint ^10 + typescript-eslint + eslint-plugin-rea
 
 ## Roadmap
 
-- `wal-recovery` at exemplar depth (ARIES redo/undo phases — Mohan et al. 1992 already in the
-  source registry).
-- Full-depth expansions of `mvcc-visibility` (write skew / SSI) and Track 1 (normalization,
-  alignment padding).
+- ~~`wal-recovery` at exemplar depth~~ **shipped** (ARIES redo/undo phases — Mohan et al. 1992).
+- ~~Full-depth expansion of `mvcc-visibility` (write skew / SSI)~~ **shipped** as
+  `write-skew-ssi`; ~~Track 1 alignment padding~~ **shipped** as `row-layout`.
+- Track 1 continuation: normalization in depth (1NF–BCNF), surrogate vs natural keys.
+- Replication and failover (lag semantics, read-your-writes, split brain).
 - Optional PWA offline caching (the offline banner is already wired).
 
 ## License

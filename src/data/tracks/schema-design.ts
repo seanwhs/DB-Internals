@@ -1,10 +1,11 @@
 import type { Track } from '../types';
 import { heapVsClustered } from './heap-vs-clustered';
+import { rowLayout } from './row-layout';
 
 /**
- * Track 1 — Schema Design & Storage Foundations (scaffold stub).
+ * Track 1 — Schema Design & Storage Foundations.
  * Planned expansions: normalization (1NF–BCNF), anomalies, surrogate vs
- * natural keys, data types & alignment padding.
+ * natural keys — see README roadmap.
  */
 export const schemaDesign: Track = {
   id: 'schema-design',
@@ -22,7 +23,7 @@ export const schemaDesign: Track = {
         {
           id: 'ch-storage',
           title: 'Storage Layouts',
-          lessons: [heapVsClustered],
+          lessons: [heapVsClustered, rowLayout],
         },
       ],
     },

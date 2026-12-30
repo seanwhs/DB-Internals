@@ -14,6 +14,10 @@ export const problems: Problem[] = [
   ['Expert', 'A migration froze the application', 'DDL waited for a strong lock and others queued behind it.', 'pg_blocking_pids for waiting sessions', 'Set lock_timeout, retry, and use expand and contract.'],
   ['Expert', 'Random deadlock errors', 'Transactions lock the same rows in different orders.', 'Read the deadlock detail in the server log', 'Use one lock order and retry the transaction.'],
   ['Expert', 'The disk is filling with WAL', 'A failed archive or an abandoned replication slot retains it.', 'pg_replication_slots and pg_stat_archiver', 'Repair the consumer or archive. Never delete WAL files by hand.'],
+  ['Intermediate', 'One big report makes every other query slower', 'The scan evicted the hot pages from the buffer pool.', 'Compare Buffers: shared hit/read before and during the report', 'Move bulk work to quiet hours, size the cache for the hot set, keep bulk work in ring buffers.'],
+  ['Intermediate', 'Plans regressed right after a bulk load', 'Statistics predate the load, so estimates are wrong.', 'Compare estimated vs actual rows in EXPLAIN (ANALYZE, BUFFERS)', 'Run ANALYZE; add extended statistics where columns are correlated.'],
+  ['Expert', 'Recovery after a crash takes too long', 'Checkpoints are too rare, so redo replays a long stretch of WAL.', 'Checkpoint duration and WAL age in the server log', 'Tighten checkpoint_timeout or max_wal_size within your I/O budget; rehearse restore drills.'],
+  ['Expert', 'A business rule broke with no error shown', 'Write skew: two transactions read the rule and wrote disjoint rows at Repeatable Read.', 'Replay both sessions side by side and compare snapshots', 'Run the pair SERIALIZABLE with retries, or lock the premise rows with FOR UPDATE.'],
 ];
 
 export const glossary: [term: string, meaning: string][] = [
@@ -29,4 +33,13 @@ export const glossary: [term: string, meaning: string][] = [
   ['PITR', 'Point-in-time recovery from a base backup plus archived WAL.'],
   ['Selectivity', 'Fraction of rows that a condition keeps.'],
   ['WAL', 'Write-ahead log, written before the data pages it describes.'],
+  ['Checkpoint', 'Flush of dirty buffers plus a log record that bounds crash-recovery work.'],
+  ['Clock sweep', 'PostgreSQL\u2019s approximate-LRU buffer eviction using decaying usage counts.'],
+  ['Full page image', 'Whole-page copy in WAL after a checkpoint; rebuilds torn pages during recovery.'],
+  ['Hot journal', 'A leftover SQLite rollback journal the next reader rolls back before use.'],
+  ['LSN', 'Log sequence number: a monotonic byte offset that names a position in the WAL.'],
+  ['Predicate lock (SIREAD)', 'A non-blocking record of what a serializable transaction read, used to detect conflicts.'],
+  ['TOAST', 'Out-of-line, chunked storage for oversized values behind a small pointer.'],
+  ['Torn page', 'A page half-written at crash time; rebuilt from a full page image.'],
+  ['Write skew', 'Two transactions read a shared rule and write disjoint rows; both commit.'],
 ];

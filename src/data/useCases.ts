@@ -40,4 +40,10 @@ export const lessonUses: Record<string, string[]> = {
   'deadlock-cycle': ['Money transfers running in opposite directions.', 'Two workers updating the same stock items in different order.'],
   'mvcc-visibility': ['Running a long report while customers keep ordering.', 'Tracing table growth to a forgotten open transaction.'],
   'heap-vs-clustered': ['Moving an application between PostgreSQL and MySQL.', 'Picking a primary key for a write-heavy InnoDB table.'],
+  'row-layout': ['A wide table whose rows should be smaller.', 'Deciding where large JSON payloads belong — inline, out-of-line, or another table.'],
+  'planner-stats': ['A query that regressed right after a bulk import.', 'Auditing estimated vs actual rows before touching indexes.'],
+  'isolation-anomalies': ['Picking a default isolation level for a new service.', 'Writing the retry policy that must accompany it.'],
+  'write-skew-ssi': ['An on-call rota, a review gate, any check-then-act invariant.', 'Choosing between SERIALIZABLE retries and explicit premise locks.'],
+  'wal-recovery': ['Setting checkpoint_timeout from a recovery-time objective.', 'Explaining why synchronous_commit=off is a data-loss trade, not a corruption risk.'],
+  'buffer-pool': ['A monthly report that slows the whole service while it runs.', 'Sizing shared_buffers or innodb_buffer_pool_size from the hot set.'],
 };

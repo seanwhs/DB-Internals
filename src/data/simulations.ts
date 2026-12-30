@@ -27,4 +27,18 @@ export const simulations: Simulation[] = [
     ['B', 'UPDATE account SET bal = bal + 5 WHERE id = 1;', 'A cycle forms. PostgreSQL detects it and aborts one; here, B.', 'B aborted (40P01), A continues'],
     ['A', 'COMMIT;', 'A finishes. B should retry from BEGIN.', 'A committed, locks released'],
   ] },
+  { name: 'Write skew: the retry loop', start: 'on call: Ana, Ben (SERIALIZABLE)', lesson: 'SSI lets both transactions run, then aborts one at commit. The retry turns aborts into correctness.', steps: [
+    ['A', 'BEGIN ISOLATION LEVEL SERIALIZABLE;\nSELECT count(*) FROM doctor WHERE on_call;', 'A reads 2. SIREAD locks record the read — nothing blocks.', 'on call: Ana, Ben'],
+    ['B', 'BEGIN ISOLATION LEVEL SERIALIZABLE;\nSELECT count(*) FROM doctor WHERE on_call;', 'B also reads 2, on the same past.', 'on call: Ana, Ben'],
+    ['A', "UPDATE doctor SET on_call = false WHERE name = 'Ana';\nCOMMIT;", 'A commits: one rw edge, no cycle yet.', 'on call: Ben'],
+    ['B', "UPDATE doctor SET on_call = false WHERE name = 'Ben';\nCOMMIT;", 'Second rw edge closes the cycle: B is aborted (40001).', 'B aborted (40001), on call: Ben'],
+    ['B', 'BEGIN ISOLATION LEVEL SERIALIZABLE;\nSELECT count(*) FROM doctor WHERE on_call;', 'Retry from the beginning: B now sees 1 and stays on call.', 'on call: Ben'],
+  ] },
+  { name: 'Crash between COMMIT and the ack', start: 'synchronous_commit = on', lesson: 'The commit record is the durability line. Recovery replays it; a torn page is rebuilt from a full page image.', steps: [
+    ['A', "UPDATE orders SET total = 128 WHERE id = 7;\nCOMMIT;", 'WAL gets UPD r7 (LSN 0/1201) then COMMIT (0/1210); both flushed before the ack.', 'WAL: FPI, UPD, COMMIT · page not yet flushed'],
+    ['B', '-- crash: power loss\n-- restart', 'RAM wiped. Data page stale or torn; pg_control points at the last checkpoint.', 'page on disk: stale · WAL: intact'],
+    ['B', '-- recovery: analysis', 'Read the checkpoint record; find A committed and T uncommitted at crash time.', 'redo point = checkpoint LSN'],
+    ['B', '-- recovery: redo', 'Replay from the redo point: the full page image rebuilds the torn page, then the delta reapplies row 7.', 'row 7: total = 128 again'],
+    ['B', '-- recovery: undo', 'T never committed, so its changes are rolled back with compensation records.', 'A survives, T vanishes — as designed'],
+  ] },
 ];

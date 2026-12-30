@@ -1,11 +1,15 @@
 import type { Track } from '../types';
 import { deadlockCycle } from './deadlock-cycle';
 import { mvccVisibility } from './mvcc-visibility';
+import { isolationAnomalies } from './isolation-anomalies';
+import { writeSkewSsi } from './write-skew-ssi';
+import { walRecovery } from './wal-recovery';
+import { bufferPool } from './buffer-pool';
 
 /**
  * Track 3 — Concurrency & Reliability.
- * Planned expansions: isolation levels in depth (phantoms, write skew, SSI),
- * WAL & checkpointing, ARIES crash recovery — see README roadmap.
+ * Planned expansions: SSI internals in more depth, replication and
+ * failover — see README roadmap.
  */
 export const concurrencyReliability: Track = {
   id: 'concurrency-reliability',
@@ -24,6 +28,16 @@ export const concurrencyReliability: Track = {
           id: 'ch-concurrency',
           title: 'Concurrency Control',
           lessons: [deadlockCycle, mvccVisibility],
+        },
+        {
+          id: 'ch-isolation',
+          title: 'Isolation Levels & Anomalies',
+          lessons: [isolationAnomalies, writeSkewSsi],
+        },
+        {
+          id: 'ch-recovery',
+          title: 'Buffers, WAL & Crash Recovery',
+          lessons: [walRecovery, bufferPool],
         },
       ],
     },

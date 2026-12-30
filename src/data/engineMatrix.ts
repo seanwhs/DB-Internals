@@ -46,6 +46,42 @@ export const ENGINE_MATRIX: EngineMatrixRow[] = [
     mysql: 'Covering index (secondary)',
     sqlite: 'Covering index',
   },
+  {
+    concept: 'Default isolation',
+    postgres: 'Read Committed',
+    mysql: 'Repeatable Read (gap locks on locking reads)',
+    sqlite: 'Serializable (single writer)',
+  },
+  {
+    concept: 'Write-ahead log',
+    postgres: 'WAL in pg_wal, 16MB segments, LSN per record',
+    mysql: 'InnoDB redo log, checkpoint LSN in header',
+    sqlite: 'WAL frames / rollback journal',
+  },
+  {
+    concept: 'Torn-page protection',
+    postgres: 'Full page images (full_page_writes)',
+    mysql: 'Doublewrite buffer',
+    sqlite: 'Rollback journal keeps originals',
+  },
+  {
+    concept: 'Buffer pool eviction',
+    postgres: 'Clock sweep (shared_buffers)',
+    mysql: 'LRU midpoint insertion (new/old sublists)',
+    sqlite: 'Per-connection page cache (~2MB default)',
+  },
+  {
+    concept: 'Planner statistics',
+    postgres: 'pg_statistic: MCV + histograms, extended stats',
+    mysql: 'Persistent stats, 10% auto-recalc',
+    sqlite: 'sqlite_stat1 filled by ANALYZE',
+  },
+  {
+    concept: 'Row layout',
+    postgres: 'Fixed header + alignment padding + TOAST',
+    mysql: 'DYNAMIC row format, off-page overflow',
+    sqlite: 'Byte-packed records, no padding',
+  },
 ];
 
 export const ENGINE_LABELS: Record<string, string> = {

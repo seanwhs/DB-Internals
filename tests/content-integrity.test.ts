@@ -5,7 +5,7 @@ import { BEAT_ORDER } from '../src/data/types';
 import { CATALOG } from '../src/data/catalog';
 import { ALL_LESSONS, ALL_TRACKS } from './helpers';
 
-const EXEMPLARS = ['btree-split', 'join-spill', 'deadlock-cycle'];
+const EXEMPLARS = ['btree-split', 'join-spill', 'deadlock-cycle', 'wal-recovery', 'write-skew-ssi'];
 
 /** Gate V4 + content integrity: beats, snippets, catalog consistency, I7 scan. */
 describe('beat coverage & arc order (V4)', () => {
